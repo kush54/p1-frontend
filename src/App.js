@@ -33,6 +33,17 @@ import { positions, Provider } from 'react-alert';
 import AlertTemplate from 'react-alert-template-basic';
 import StripeCheckout from './pages/StripeCheckout';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import Profile from './features/manager/Profile';
+import Vendor from './features/manager/Vendor';
+import Add from './features/manager/Add';
+import Influencer from './features/Influencer/Influencer';
+import Creapo from './features/manager/Creapo';
+import InfluencerDetail from './features/Influencer/InfluencerDetail';
+import ProDetail from './features/Influencer/ProDetail';
+import VendorForm from './features/vendor/VendorForm';
+import VendorProduct from './features/vendor/VendorProduct';
+import ChatPage from './features/vendor/ChatPage';
+import VendorNotifications from './features/vendor/VendorNotifications';
 
 const options = {
   timeout: 5000,
@@ -168,6 +179,56 @@ const router = createBrowserRouter([
     path: '*',
     element: <PageNotFound></PageNotFound>,
   },
+    {
+    path: '/manager/profile',
+    element: <Profile/>,
+  },
+  {
+    path: '/manager/vendor',
+    element: <Vendor/>,
+  },
+
+   {
+    path: '/manager/add',
+    element: <Add/>,
+  },
+  {
+    path:'/creators',
+    element:<Influencer/>
+  },
+  {
+    path:'/manager/Product',
+    element:<Creapo/>
+  },
+  {
+    path:'/influencer/:id',
+    element:<InfluencerDetail/>
+  },
+  {
+    path:'/influencer/:id',
+    element:<InfluencerDetail/>
+  },
+  {
+    path:'/product/:pid/:id',
+    element:<ProDetail/>
+  },
+  {
+    path:'/become-vendor/:id',
+    element:<VendorForm/>
+  },
+  // /manager/Product
+  {
+    path:'/vendor/Product',
+    element:<VendorProduct/>
+  },
+  {
+    path:'/chat/:userId/:vendorId',
+    element:<ChatPage/>
+  },
+  {
+    path:'/vend-not',
+    element:<VendorNotifications/>
+  }
 ]);
 
 function App() {
